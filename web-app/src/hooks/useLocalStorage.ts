@@ -45,7 +45,7 @@ export interface UserProgress {
     title: string;
   } | null;
   lastStep: number;
-  lastTab: 'visualization' | 'code' | 'explanation' | 'rust';
+  lastTab: 'visualization' | 'code' | 'explanation' | 'rust' | 'playground';
   visitedAlgorithms: number[]; // Algorithm numbers
   lastVisitedAt: string;
 }

@@ -110,6 +110,25 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(log(min(a, b)))', space: 'O(1)' },
+    playground: {
+      task: 'Implement the `gcd` function using the Euclidean algorithm. It must take two `u64` parameters and return their Greatest Common Divisor. Your `main` should print the GCD of 48 and 18.',
+      template: `fn gcd(mut a: u64, mut b: u64) -> u64 {
+    // TODO: implement the Euclidean algorithm
+    // Hint: use a while loop and the modulo operator
+    0
+}
+
+fn main() {
+    let result = gcd(48, 18);
+    println!("GCD of 48 and 18 is: {}", result);
+}`,
+      expectedOutput: 'GCD of 48 and 18 is: 6',
+      hints: [
+        'The Euclidean algorithm repeatedly replaces (a, b) with (b, a % b) until b is 0.',
+        'Use a temporary variable: `let temp = b; b = a % b; a = temp;`',
+        'When the loop ends, return `a` — that is the GCD.',
+      ],
+    },
   },
   {
     id: 'fibonacci',
@@ -213,6 +232,35 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(n)', space: 'O(1)' },
+    playground: {
+      task: 'Implement `fibonacci(n: u32) -> u32` using Rust tuple destructuring. Your `main` should print F(0) through F(9), one per line, in the format: `F(i) = value`.',
+      template: `fn fibonacci(n: u32) -> u32 {
+    // TODO: implement iterative Fibonacci using tuple destructuring
+    // Start with (a, b) = (0, 1) and loop n times
+    0
+}
+
+fn main() {
+    for i in 0..10 {
+        println!("F({}) = {}", i, fibonacci(i));
+    }
+}`,
+      expectedOutput: `F(0) = 0
+F(1) = 1
+F(2) = 1
+F(3) = 2
+F(4) = 3
+F(5) = 5
+F(6) = 8
+F(7) = 13
+F(8) = 21
+F(9) = 34`,
+      hints: [
+        'Initialize `let (mut a, mut b) = (0u32, 1u32);` and loop `n` times.',
+        'Inside the loop use tuple destructuring: `(a, b) = (b, a + b);`',
+        'After the loop, return `a` — it holds the nth Fibonacci number.',
+      ],
+    },
   },
   {
     id: 'fizzbuzz',
@@ -288,6 +336,38 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(n)', space: 'O(1)' },
+    playground: {
+      task: 'Implement `fizzbuzz(n: u32)` using Rust pattern matching on a tuple. Call it with n = 15. For multiples of 3 print "Fizz", multiples of 5 print "Buzz", multiples of both print "FizzBuzz", otherwise print the number.',
+      template: `fn fizzbuzz(n: u32) {
+    for i in 1..=n {
+        // TODO: use match (i % 3, i % 5) { ... }
+    }
+}
+
+fn main() {
+    fizzbuzz(15);
+}`,
+      expectedOutput: `1
+2
+Fizz
+4
+Buzz
+Fizz
+7
+8
+Fizz
+Buzz
+11
+Fizz
+13
+14
+FizzBuzz`,
+      hints: [
+        'Match on the tuple `(i % 3, i % 5)`. The patterns are `(0, 0)`, `(0, _)`, `(_, 0)`, and `_`.',
+        '`(0, 0)` matches both divisible — print "FizzBuzz".',
+        'The wildcard pattern `_` at the end handles everything else — print `"{}"` with `i`.',
+      ],
+    },
   },
   {
     id: 'factorial',
@@ -358,6 +438,25 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(n)', space: 'O(1)' },
+    playground: {
+      task: 'Implement `factorial(n: u64) -> u64` using Rust iterator consumers (no explicit loop). Print 5! and 10!.',
+      template: `fn factorial(n: u64) -> u64 {
+    // TODO: use a range and .product() — no loops!
+    0
+}
+
+fn main() {
+    println!("5! = {}", factorial(5));
+    println!("10! = {}", factorial(10));
+}`,
+      expectedOutput: `5! = 120
+10! = 3628800`,
+      hints: [
+        'Create an inclusive range from 1 to n: `1..=n`.',
+        'Call `.product()` on the range to multiply all elements together.',
+        'Make sure to handle n = 0: `(1..=0)` produces an empty range, and `.product()` of an empty range is 1 (the identity for multiplication).',
+      ],
+    },
   },
   {
     id: 'sieve',
@@ -432,6 +531,25 @@ The \`filter_map\` combines filtering and mapping in one step - it returns Some(
     ],
     visualizationType: 'array',
     complexity: { time: 'O(n log log n)', space: 'O(n)' },
+    playground: {
+      task: 'Implement `sieve(limit: usize) -> Vec<usize>` using the Sieve of Eratosthenes. Print all primes up to 30, space-separated on one line.',
+      template: `fn sieve(limit: usize) -> Vec<usize> {
+    // TODO: create a boolean vec, mark composites, collect primes
+    vec![]
+}
+
+fn main() {
+    let primes = sieve(30);
+    let s: Vec<String> = primes.iter().map(|x| x.to_string()).collect();
+    println!("{}", s.join(" "));
+}`,
+      expectedOutput: '2 3 5 7 11 13 17 19 23 29',
+      hints: [
+        'Start with `let mut is_prime = vec![true; limit + 1];` then set indices 0 and 1 to false.',
+        'Outer loop from 2 to `(limit as f64).sqrt() as usize`. If `is_prime[num]`, mark all multiples starting at `num * num`.',
+        'At the end, use `.iter().enumerate().filter_map(|(i, &p)| if p { Some(i) } else { None }).collect()`.',
+      ],
+    },
   },
   {
     id: 'prime-factors',
@@ -519,6 +637,27 @@ The condition \`d * d <= n\` is an optimization - if no factor is found up to �
     ],
     visualizationType: 'number',
     complexity: { time: 'O(√n)', space: 'O(log n)' },
+    playground: {
+      task: 'Implement `prime_factors(mut n: u64) -> Vec<u64>` that returns all prime factors of 84 in ascending order. Print them space-separated.',
+      template: `fn prime_factors(mut n: u64) -> Vec<u64> {
+    let mut factors = Vec::new();
+    let mut d = 2;
+    // TODO: while d * d <= n, divide out d, then handle remainder
+    factors
+}
+
+fn main() {
+    let factors = prime_factors(84);
+    let s: Vec<String> = factors.iter().map(|x| x.to_string()).collect();
+    println!("{}", s.join(" "));
+}`,
+      expectedOutput: '2 2 3 7',
+      hints: [
+        'Inner `while n % d == 0`: push `d` to factors and set `n /= d`.',
+        'After the inner while, increment `d += 1`.',
+        'After the outer loop, if `n > 1`, push `n` — it is a remaining prime factor.',
+      ],
+    },
   },
   {
     id: 'palindrome',
@@ -607,6 +746,26 @@ This is different from non-Copy types like \`String\` or \`Vec\`, which move own
     ],
     visualizationType: 'number',
     complexity: { time: 'O(log n)', space: 'O(1)' },
+    playground: {
+      task: 'Implement `is_palindrome(x: i32) -> bool`. Print whether 12321 is a palindrome and whether 12345 is a palindrome.',
+      template: `fn is_palindrome(x: i32) -> bool {
+    if x < 0 { return false; }
+    // TODO: reverse the integer digit by digit and compare
+    false
+}
+
+fn main() {
+    println!("12321: {}", is_palindrome(12321));
+    println!("12345: {}", is_palindrome(12345));
+}`,
+      expectedOutput: `12321: true
+12345: false`,
+      hints: [
+        'Use `let (mut reversed, mut original) = (0i32, x);` then loop while `original > 0`.',
+        'Inside the loop: `reversed = reversed * 10 + original % 10; original /= 10;`',
+        'At the end compare `x == reversed`.',
+      ],
+    },
   },
   {
     id: 'armstrong',
@@ -685,6 +844,27 @@ This is different from non-Copy types like \`String\` or \`Vec\`, which move own
     ],
     visualizationType: 'number',
     complexity: { time: 'O(d) where d = number of digits', space: 'O(d)' },
+    playground: {
+      task: 'Implement `is_armstrong(n: u32) -> bool`. Test with 153 (Armstrong) and 100 (not Armstrong).',
+      template: `fn is_armstrong(n: u32) -> bool {
+    let s = n.to_string();
+    let len = s.len() as u32;
+    // TODO: sum each digit raised to the power (len), compare to n
+    false
+}
+
+fn main() {
+    println!("153: {}", is_armstrong(153));
+    println!("100: {}", is_armstrong(100));
+}`,
+      expectedOutput: `153: true
+100: false`,
+      hints: [
+        'Iterate `s.chars()`, convert each char to digit with `.to_digit(10).unwrap()`, raise to `pow(len)`.',
+        'Use `.map(|c| c.to_digit(10).unwrap().pow(len)).sum::<u32>()` to get the sum.',
+        'Compare the sum to the original `n`.',
+      ],
+    },
   },
   {
     id: 'sum-digits',
@@ -763,6 +943,23 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(d) where d = number of digits', space: 'O(d)' },
+    playground: {
+      task: 'Implement `sum_digits(n: u32) -> u32` using `fold`. Print the digit sum of 12345.',
+      template: `fn sum_digits(n: u32) -> u32 {
+    // TODO: convert to string, iterate chars, fold into sum
+    0
+}
+
+fn main() {
+    println!("Sum of digits in 12345: {}", sum_digits(12345));
+}`,
+      expectedOutput: 'Sum of digits in 12345: 15',
+      hints: [
+        'Call `n.to_string().chars()` to get an iterator over digit characters.',
+        'Use `.fold(0, |acc, c| acc + c.to_digit(10).unwrap_or(0))`.',
+        '`fold` takes an initial value and a closure `|accumulator, element|` — it accumulates the sum.',
+      ],
+    },
   },
   {
     id: 'binary-to-decimal',
@@ -823,6 +1020,25 @@ fn main() {
     ],
     visualizationType: 'number',
     complexity: { time: 'O(n) where n = string length', space: 'O(1)' },
+    playground: {
+      task: 'Implement `bin_to_dec(s: &str) -> u32` that converts a binary string to decimal. Print the decimal value of binary "1010" and "11111111".',
+      template: `fn bin_to_dec(s: &str) -> u32 {
+    // TODO: use u32::from_str_radix with radix 2
+    0
+}
+
+fn main() {
+    println!("Binary 1010 = {}", bin_to_dec("1010"));
+    println!("Binary 11111111 = {}", bin_to_dec("11111111"));
+}`,
+      expectedOutput: `Binary 1010 = 10
+Binary 11111111 = 255`,
+      hints: [
+        '`u32::from_str_radix(s, 2)` parses a string in base 2.',
+        'It returns a `Result<u32, _>` — call `.unwrap()` to get the value (safe here since input is valid binary).',
+        'Radix 2 means binary (base 2), just like radix 16 means hexadecimal.',
+      ],
+    },
   },
 ];
 

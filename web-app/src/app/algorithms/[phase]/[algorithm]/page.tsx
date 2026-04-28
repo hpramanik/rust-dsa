@@ -7,13 +7,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ArrowLeft, ArrowRight, Play, Pause, SkipBack, SkipForward, 
   Code2, BookOpen, Sparkles, Timer, Layers, ChevronLeft, ChevronRight,
-  Home
+  Home, Terminal
 } from 'lucide-react';
 import { getPhaseBySlug, getAlgorithmById, getNextAlgorithm, getPreviousAlgorithm, getPhaseForAlgorithm } from '@/lib/algorithms';
 import { CodeDisplay } from '@/components/CodeDisplay';
 import { RustFeatureCard } from '@/components/RustFeatureCard';
 import { ArrayVisualization } from '@/components/visualizations/ArrayVisualization';
 import { NumberVisualization } from '@/components/visualizations/NumberVisualization';
+import { RustPlayground } from '@/components/RustPlayground';
 import { useUserProgress, DEFAULT_PROGRESS } from '@/hooks/useLocalStorage';
 
 export default function AlgorithmPage() {
@@ -27,7 +28,7 @@ export default function AlgorithmPage() {
   const [userProgress, setUserProgress] = useUserProgress();
   const [currentStep, setCurrentStep] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [activeTab, setActiveTab] = useState<'visualization' | 'code' | 'explanation' | 'rust'>('visualization');
+  const [activeTab, setActiveTab] = useState<'visualization' | 'code' | 'explanation' | 'rust' | 'playground'>('visualization');
 
   // Save progress to local storage when algorithm/step/tab changes
   useEffect(() => {
@@ -85,6 +86,7 @@ export default function AlgorithmPage() {
     { id: 'code', label: 'Code', icon: Code2 },
     { id: 'explanation', label: 'Explanation', icon: BookOpen },
     { id: 'rust', label: 'Rust Focus', icon: Layers },
+    ...(algorithm.playground ? [{ id: 'playground', label: 'Playground', icon: Terminal }] : []),
   ];
 
   return (
@@ -353,6 +355,17 @@ export default function AlgorithmPage() {
                   feature={algorithm.rustFocus}
                   description={algorithm.rustFeatureDetails}
                   codeExample={algorithm.code}
+                />
+              </div>
+            )}
+
+            {activeTab === 'playground' && algorithm.playground && (
+              <div className="space-y-6">
+                <RustPlayground
+                  task={algorithm.playground.task}
+                  template={algorithm.playground.template}
+                  expectedOutput={algorithm.playground.expectedOutput}
+                  hints={algorithm.playground.hints}
                 />
               </div>
             )}

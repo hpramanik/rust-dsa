@@ -20,6 +20,14 @@ export interface Algorithm {
     time: string;
     space: string;
   };
+
+  // Self-evaluation playground
+  playground?: {
+    task: string;            // What the user needs to implement
+    template: string;        // Starter code shown in the editor
+    expectedOutput: string;  // Exact stdout to match for "Correct" verdict
+    hints?: string[];        // Progressive hints revealed after failures
+  };
 }
 
 

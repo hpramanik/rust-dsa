@@ -629,3 +629,34 @@ body {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
+
+/* ── Playground ── */
+.playground-root textarea {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(6px); }
+  45%       { transform: translateX(-4px); }
+  60%       { transform: translateX(4px); }
+  75%       { transform: translateX(-2px); }
+}
+
+@keyframes correct-pulse {
+  0%   { box-shadow: 0 0 0px rgba(16, 185, 129, 0); }
+  50%  { box-shadow: 0 0 40px rgba(16, 185, 129, 0.45); }
+  100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.2); }
+}
+
+.playground-verdict-wrong {
+  animation: shake 0.5s ease-in-out;
+}
+
+.playground-verdict-correct {
+  animation: correct-pulse 0.8s ease-out forwards;
+}
